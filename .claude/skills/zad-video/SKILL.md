@@ -16,7 +16,7 @@ All commands are `python3 .claude/skills/zad-video/engine/kit.py ...` from the k
 
 ## Keeping the kit up to date
 
-At the start of a session, run `kit news` once. If it says NEW VERSION, tell them in one line what is new and ask "Shall I update it first?" On yes, run `kit update`, then `kit setup`, then read this file again. On no, or if it could not check, carry on. If they say "update the kit", do the same. Never update in the middle of a video, and never download the kit from anywhere else.
+At the start of a session, run `kit news` once. If it says NEW VERSION, tell them in one line what is new and ask "Shall I update it first?" On yes, run `kit update`, then `kit ready` (and `kit setup` if it says "not installed"), then read this file again. On no, or if it could not check, carry on. If they say "update the kit", do the same. Never update in the middle of a video, and never download the kit from anywhere else.
 
 ## Making a video
 

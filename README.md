@@ -14,7 +14,7 @@ Install the Zad video kit from https://github.com/YAFAR-Playz/zad-video-kit by f
 
 ## Make a video
 
-In the Code tab, start a new session and choose the folder **Zad Video Kit**. Type `/zad-video` and attach your material. You check the script first. No sound and no video is made until you say yes.
+In the Code tab, start a new session and choose the folder **Zad Video Kit** in your home folder (on a Mac, press Cmd + Shift + H to jump there). Type `/zad-video` and attach your material. You check the script first. No sound and no video is made until you say yes.
 
 ## Get the newest version
 
@@ -29,7 +29,7 @@ Who owns the mascot and the logo: [NOTICE.md](NOTICE.md).
 The person is a teacher with no technical knowledge. Use plain words, and do each step for them.
 
 1. The kit goes in a folder called `Zad Video Kit` directly in the person's home folder. Do not put it in Desktop, Documents, iCloud Drive or OneDrive, because syncing makes it very slow.
-2. If that folder already has a `VERSION` file, do not install over it. Run `python3 .claude/skills/zad-video/engine/kit.py update` from inside it (`py -3` on Windows) and go to step 5.
+2. If that folder already has a `VERSION` file, do not install over it. Run `python3 .claude/skills/zad-video/engine/kit.py update` from inside it (`py -3` instead of `python3` on Windows) and go to step 4.
 3. Otherwise, on a Mac:
 
    ```bash
@@ -42,6 +42,6 @@ The person is a teacher with no technical knowledge. Use plain words, and do eac
    $k = "$HOME\Zad Video Kit"; New-Item -ItemType Directory -Force $k | Out-Null; curl.exe -fsSL -o "$env:TEMP\zadkit.tar.gz" https://github.com/YAFAR-Playz/zad-video-kit/archive/refs/heads/main.tar.gz; tar.exe -xzf "$env:TEMP\zadkit.tar.gz" --strip-components=1 -C $k
    ```
 
-4. From inside the folder, run `kit.py ready`. If it says "not installed", tell them it needs a few free tools, about 300 MB, and ask if that is OK. On yes, run `kit.py setup`. It needs Python 3.10 to 3.13. If there is none, ask them to install Python 3.13 from python.org (on Windows, tick "Add Python to PATH").
-5. If the ElevenLabs tools are missing, tell them: Settings, Connectors, ElevenLabs, Connect, then sign in. Never ask for a password, key or code.
-6. Finish by telling them: start a new session in the Code tab, choose the folder **Zad Video Kit** in the home folder, and type `/zad-video`. Offer to open that folder for them now.
+4. From inside the folder, run `python3 .claude/skills/zad-video/engine/kit.py ready` (`py -3` instead of `python3` on Windows). If it says "not installed", tell them it needs a few free tools, about 300 MB, and ask if that is OK. On yes, run the same command with `setup` instead of `ready`. It can take several minutes. It needs Python 3.10 to 3.13. If there is none, ask them to install Python 3.13 from python.org (on Windows, tick "Add Python to PATH").
+5. Look for the ElevenLabs tools (names ending in `creative_generate_speech`). If they are there, say it is already connected. If not, tell them: open Settings in the Claude app, then Connectors, choose ElevenLabs, press Connect and sign in or make a free account. If it is not listed, whoever manages their Claude team has to allow it. Never ask for a password, key or code.
+6. Finish by telling them: start a new session in the Code tab, choose the folder **Zad Video Kit** in the home folder, and type `/zad-video`. On a Mac, Cmd + Shift + H in the folder window jumps to the home folder. If it asks whether they trust the folder, they can say yes. Offer to open that folder for them now.

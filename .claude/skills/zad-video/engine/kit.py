@@ -18,23 +18,36 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 DATA = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'ZadVideoKit') if os.name == 'nt' else os.path.expanduser('~/Library/Application Support/ZadVideoKit') if sys.platform == 'darwin' else os.path.expanduser('~/.local/share/ZadVideoKit')
 VENV = os.path.join(DATA, 'tools'); PY = os.path.join(VENV, 'Scripts', 'python.exe') if os.name == 'nt' else os.path.join(VENV, 'bin', 'python')
 NEED = ['numpy==2.2.6', 'opencv-python-headless==4.12.0.88', 'pillow==11.3.0', 'imageio-ffmpeg==0.6.0']
+DONE = os.path.join(VENV, 'finished.txt')                                      # written only when setup got to the very end
+def private():
+    """is this Python really the kit's own, and not a link to the computer's main one?"""
+    if not os.path.exists(PY) or not os.path.exists(os.path.join(VENV, 'pyvenv.cfg')): return False
+    q = subprocess.run([PY, '-c', 'import sys, pip; print(sys.prefix)'], capture_output=True, text=True); return q.returncode == 0 and os.path.realpath(q.stdout.strip()) == os.path.realpath(VENV)
+def is_ready():
+    try: return os.path.exists(PY) and open(DONE, encoding='utf-8').read().split() == NEED
+    except OSError: return False
 def setup():
     if sys.version_info < (3, 10) or sys.version_info >= (3, 14): sys.exit(f'This needs Python 3.10 to 3.13; this one is {sys.version.split()[0]}.')
-    if not os.path.exists(PY): os.makedirs(DATA, exist_ok=True); print('Making a private folder for the tools...'); subprocess.run([sys.executable, '-m', 'venv', VENV], check=True)
+    if os.path.exists(DONE): os.remove(DONE)
+    if not private():      # missing, or left half made by an interrupted setup
+        os.makedirs(DATA, exist_ok=True); print('Making a private folder for the tools...', flush=True); subprocess.run([sys.executable, '-m', 'venv', '--clear', VENV], check=True)
+        if not private(): sys.exit('The private folder for the tools could not be made. Nothing was installed.')      # never install into the computer's main Python
     print('Installing the drawing and video tools...'); subprocess.run([PY, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', *NEED], check=True)
     print('First start: the computer security-checks the new tools. This can take a few minutes, only once.', flush=True)
     subprocess.run([PY, '-c', 'import sys, subprocess; sys.path.insert(0, sys.argv[1]); import stage, sound, models, imageio_ffmpeg as f; subprocess.run([f.get_ffmpeg_exe(), "-version"], stdout=subprocess.DEVNULL, check=True); print("Ready.")', HERE], check=True)
+    open(DONE, 'w', encoding='utf-8').write('\n'.join(NEED))
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)
     if sys.argv[1] == 'setup': setup(); sys.exit()
-    if sys.argv[1] == 'ready': print('ready' if os.path.exists(PY) else 'not installed'); sys.exit()
+    if sys.argv[1] == 'ready': print('ready' if is_ready() else 'not installed'); sys.exit()
     if sys.argv[1] in ('news', 'update'):
         sys.path.insert(0, HERE); import update
         if sys.argv[1] == 'update': update.update(ROOT, DATA); sys.exit()
         n = update.look(ROOT, DATA); print('Could not check for a new version. Carry on.' if n == 'offline' else 'This is the newest version.' if n is None else f'NEW VERSION {n[0]}: {n[1]}'); sys.exit()
     if os.path.abspath(sys.prefix) != os.path.abspath(VENV):
-        if not os.path.exists(PY): sys.exit('Run "setup" first.')
-        sys.exit(subprocess.run([PY, os.path.abspath(__file__), *sys.argv[1:]]).returncode)
+        if not is_ready(): sys.exit('Run "setup" first.')
+        if os.environ.get('ZAD_KIT_INSIDE'): sys.exit('The kit\'s tools are not set up correctly. Run "setup" again.')      # never start itself in a loop
+        sys.exit(subprocess.run([PY, os.path.abspath(__file__), *sys.argv[1:]], env={**os.environ, 'ZAD_KIT_INSIDE': '1'}).returncode)
     sys.path.insert(0, HERE)
 import json, re, numpy as np, cv2
 import stage, sound, voice, files

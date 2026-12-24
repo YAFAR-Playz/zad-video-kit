@@ -1,0 +1,301 @@
+{
+ "title": "How does a signal cross a gap?",
+ "subject": "Biology",
+ "course": "Cambridge IGCSE 0610, topic 14.1; A Level 9700, topic 15.1; Edexcel 4HB1, topic 5",
+ "star_starts": "centre",
+ "lead_in": 0.6,
+ "lines": [
+  {
+   "say": "How does a nerve signal cross a gap?",
+   "pause": 0.85,
+   "do": [
+    {
+     "when": 0,
+     "star": "wide",
+     "mood": "curious",
+     "title": "How does a nerve signal cross a *gap*?",
+     "until": "end+0.75"
+    },
+    {
+     "when": "nerve",
+     "show": "a",
+     "kind": "path",
+     "points": [
+      [
+       60,
+       430
+      ],
+      [
+       420,
+       430
+      ]
+     ],
+     "width": 34,
+     "color": "yellow",
+     "enter": "draw",
+     "take": 0.4
+    },
+    {
+     "when": "signal",
+     "show": "sp",
+     "shape": "spiky",
+     "color": "orange",
+     "size": 100,
+     "at": [
+      110,
+      430
+     ]
+    },
+    {
+     "when": "signal+0.2",
+     "move": "sp",
+     "at": [
+      430,
+      430
+     ],
+     "take": 0.6,
+     "ease": "linear"
+    },
+    {
+     "when": "gap",
+     "show": "b",
+     "kind": "path",
+     "points": [
+      [
+       1500,
+       430
+      ],
+      [
+       1860,
+       430
+      ]
+     ],
+     "width": 34,
+     "color": "yellow",
+     "enter": "draw",
+     "take": 0.4,
+     "star": "finger"
+    }
+   ]
+  },
+  {
+   "say": "This is a neurone. The signal runs down it as an electrical impulse.",
+   "do": [
+    {
+     "when": -0.25,
+     "through": "star",
+     "place": "left"
+    },
+    {
+     "when": "This",
+     "show": "n",
+     "kind": "model",
+     "model": "neuron",
+     "size": 860,
+     "at": [
+      1270,
+      560
+     ],
+     "star": "point"
+    },
+    {
+     "when": "signal",
+     "show": "dot",
+     "shape": "spiky",
+     "color": "orange",
+     "size": 90,
+     "at": [
+      960,
+      560
+     ]
+    },
+    {
+     "when": "runs",
+     "move": "dot",
+     "at": [
+      1700,
+      560
+     ],
+     "take": 1.6,
+     "ease": "linear"
+    },
+    {
+     "when": "an",
+     "title": "An *electrical* impulse",
+     "until": "end+0.5",
+     "star": "show",
+     "mood": "excited"
+    }
+   ],
+   "pause": 0.6
+  },
+  {
+   "say": "But two neurones never touch. The gap is called a synapse.",
+   "do": [
+    {
+     "when": -0.25,
+     "through": "dot",
+     "into": "s",
+     "place": "left",
+     "world": "violet"
+    },
+    {
+     "when": -0.25,
+     "show": "s",
+     "kind": "model",
+     "model": "synapse",
+     "size": 700,
+     "at": [
+      1290,
+      590
+     ],
+     "release": 0,
+     "enter": "cut"
+    },
+    {
+     "when": "never",
+     "star": "finger",
+     "mood": "serious"
+    },
+    {
+     "when": "gap",
+     "show": "l1",
+     "kind": "label",
+     "text": "synapse",
+     "to": [
+      1310,
+      610
+     ],
+     "at": [
+      1600,
+      520
+     ],
+     "star": "point"
+    }
+   ]
+  },
+  {
+   "say": "So chemicals called neurotransmitters diffuse across.",
+   "do": [
+    {
+     "when": 0,
+     "hide": "l1"
+    },
+    {
+     "when": "chemicals",
+     "camera": {
+      "on": [
+       1290,
+       640
+      ],
+      "zoom": 1.7
+     },
+     "take": 0.6
+    },
+    {
+     "when": "neurotransmitters",
+     "move": "s",
+     "release": 1,
+     "take": 1.4,
+     "ease": "linear",
+     "sound": "whoosh"
+    }
+   ]
+  },
+  {
+   "say": "They bind to receptors, and a new impulse begins.",
+   "do": [
+    {
+     "when": 0,
+     "title": "They bind to *receptors*",
+     "until": "end+0.2"
+    },
+    {
+     "when": 0,
+     "camera": "wide",
+     "take": 0.6
+    },
+    {
+     "when": "receptors",
+     "show": "l2",
+     "kind": "label",
+     "text": "receptors",
+     "to": "s.receptor",
+     "at": [
+      1630,
+      700
+     ],
+     "star": "point"
+    },
+    {
+     "when": "new",
+     "show": "z",
+     "shape": "spiky",
+     "color": "yellow",
+     "size": 110,
+     "at": [
+      1290,
+      870
+     ],
+     "sound": "ding",
+     "star": "cheer",
+     "mood": "excited"
+    }
+   ]
+  },
+  {
+   "say": "So in the exam, never say the impulse jumps. The chemicals diffuse.",
+   "do": [
+    {
+     "when": -0.2,
+     "through": "star",
+     "place": "left",
+     "world": "calm"
+    },
+    {
+     "when": "exam",
+     "star": "finger",
+     "mood": "serious"
+    },
+    {
+     "when": "never",
+     "show": "x1",
+     "kind": "text",
+     "text": "The impulse jumps",
+     "at": [
+      1310,
+      480
+     ],
+     "text_size": 82,
+     "enter": "fade"
+    },
+    {
+     "when": "jumps",
+     "move": "x1",
+     "strike": 1,
+     "take": 0.3,
+     "star": "open",
+     "mood": "worried"
+    },
+    {
+     "when": "The#2",
+     "show": "x2",
+     "kind": "text",
+     "text": "Chemicals *diffuse*",
+     "at": [
+      1310,
+      640
+     ],
+     "text_size": 82,
+     "enter": "fade"
+    },
+    {
+     "when": "diffuse",
+     "star": "thumbs",
+     "mood": "proud",
+     "sound": "ding"
+    }
+   ]
+  }
+ ]
+}

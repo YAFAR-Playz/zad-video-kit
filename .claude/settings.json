@@ -1,0 +1,1 @@
+{"permissions": {"allow": ["Bash(python3 .claude/skills/zad-video/engine/kit.py:*)", "Bash(py -3 .claude/skills/zad-video/engine/kit.py:*)", "Bash(python .claude/skills/zad-video/engine/kit.py:*)"]}}

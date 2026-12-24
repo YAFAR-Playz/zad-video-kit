@@ -1,0 +1,14 @@
+# people's own work never goes to GitHub
+/videos/
+/lessons/*
+!/lessons/examples/
+# voice recordings stay off GitHub
+*.mp3
+*.wav
+*.mp4
+words.txt
+*-sheet.png
+stills-*.png
+__pycache__/
+.DS_Store
+.claude/settings.local.json

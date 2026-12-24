@@ -1,0 +1,319 @@
+{
+ "title": "Why does heat stop an enzyme?",
+ "subject": "Biology",
+ "course": "Cambridge IGCSE 0610, topic 5.1; Edexcel 4BI1 and 4HB1; AS 9700 topic 3",
+ "star_starts": "centre",
+ "lead_in": 0.6,
+ "lines": [
+  {
+   "say": "Why does heat stop an enzyme?",
+   "pause": 0.6,
+   "do": [
+    {
+     "when": 0,
+     "star": "wide",
+     "mood": "curious",
+     "title": "Why does *heat* stop an enzyme?",
+     "until": "end+0.5"
+    },
+    {
+     "when": "heat",
+     "show": "f1",
+     "shape": "flame",
+     "color": "orange",
+     "size": 210,
+     "at": [
+      360,
+      520
+     ]
+    },
+    {
+     "when": "enzyme",
+     "show": "f2",
+     "shape": "blob",
+     "color": "orange",
+     "size": 230,
+     "at": [
+      1580,
+      500
+     ],
+     "pocket": {
+      "shape": "star",
+      "y": -0.5,
+      "size": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "say": "An enzyme has an active site, and only one shape fits it: its substrate.",
+   "do": [
+    {
+     "when": -0.25,
+     "through": "star",
+     "into": "sub",
+     "place": "left"
+    },
+    {
+     "when": -0.25,
+     "show": "sub",
+     "enter": "cut",
+     "shape": "star",
+     "color": "green",
+     "size": 230,
+     "rot": 180,
+     "at": [
+      1290,
+      300
+     ]
+    },
+    {
+     "when": "enzyme",
+     "show": "enz",
+     "shape": "blob",
+     "color": "orange",
+     "size": 560,
+     "at": [
+      1290,
+      690
+     ],
+     "pocket": {
+      "shape": "star",
+      "y": -0.5,
+      "size": 0.46
+     },
+     "star": "point"
+    },
+    {
+     "when": "active",
+     "show": "l1",
+     "kind": "label",
+     "text": "active site",
+     "to": [
+      1330,
+      590
+     ],
+     "at": [
+      1560,
+      380
+     ]
+    },
+    {
+     "when": "only",
+     "hide": "l1"
+    },
+    {
+     "when": "one",
+     "title": "Only *one shape* fits",
+     "until": "end+0.4",
+     "star": "finger"
+    },
+    {
+     "when": "fits",
+     "move": "sub",
+     "at": [
+      1290,
+      552
+     ],
+     "ease": "fall",
+     "take": 0.35
+    },
+    {
+     "when": "substrate",
+     "show": "l2",
+     "kind": "label",
+     "text": "substrate",
+     "to": "sub",
+     "at": [
+      1530,
+      330
+     ],
+     "star": "thumbs"
+    }
+   ]
+  },
+  {
+   "say": "Warm it up, and it works faster.",
+   "do": [
+    {
+     "when": 0,
+     "hide": [
+      "l2"
+     ]
+    },
+    {
+     "when": 0,
+     "show": "t",
+     "kind": "meter",
+     "at": [
+      1780,
+      640
+     ],
+     "value": 20,
+     "min": 0,
+     "max": 70,
+     "unit": "°C"
+    },
+    {
+     "when": "up",
+     "move": "t",
+     "value": 37,
+     "take": 1.2,
+     "star": "cheer",
+     "mood": "excited"
+    },
+    {
+     "when": "works",
+     "move": "sub",
+     "at": [
+      1290,
+      100
+     ],
+     "size": 200,
+     "take": 0.4
+    },
+    {
+     "when": "faster",
+     "move": "sub",
+     "at": [
+      1290,
+      552
+     ],
+     "size": 230,
+     "ease": "fall",
+     "take": 0.25
+    }
+   ]
+  },
+  {
+   "say": "But too hot, and the active site changes shape. Now the substrate can't fit.",
+   "do": [
+    {
+     "when": 0,
+     "world": "hot",
+     "star": "shock",
+     "mood": "worried"
+    },
+    {
+     "when": 0,
+     "move": "t",
+     "value": 60,
+     "take": 1.3
+    },
+    {
+     "when": "hot",
+     "move": "sub",
+     "at": [
+      1290,
+      150
+     ],
+     "take": 0.5
+    },
+    {
+     "when": "active",
+     "camera": {
+      "on": "enz",
+      "zoom": 1.5
+     },
+     "take": 0.6
+    },
+    {
+     "when": "changes",
+     "move": "enz",
+     "bend": 0.95,
+     "color": "red",
+     "take": 1.0
+    },
+    {
+     "when": "the#2",
+     "title": "The substrate *can't fit*",
+     "until": "end+0.6"
+    },
+    {
+     "when": "Now",
+     "camera": "wide",
+     "take": 0.5,
+     "star": "point"
+    },
+    {
+     "when": "can't",
+     "move": "sub",
+     "at": [
+      1290,
+      420
+     ],
+     "ease": "fall",
+     "take": 0.3
+    },
+    {
+     "when": "fit",
+     "move": "sub",
+     "at": [
+      1560,
+      270
+     ],
+     "rot": 260,
+     "arc": 90,
+     "take": 0.6,
+     "sound": "boing",
+     "star": "shock",
+     "mood": "sad"
+    }
+   ]
+  },
+  {
+   "say": "So in the exam, never say it was killed. It was denatured.",
+   "do": [
+    {
+     "when": -0.2,
+     "through": "star",
+     "place": "left",
+     "world": "calm"
+    },
+    {
+     "when": "exam",
+     "star": "finger",
+     "mood": "serious"
+    },
+    {
+     "when": "never",
+     "show": "x1",
+     "kind": "text",
+     "text": "It was killed",
+     "at": [
+      1310,
+      480
+     ],
+     "text_size": 88,
+     "enter": "fade"
+    },
+    {
+     "when": "killed",
+     "move": "x1",
+     "strike": 1,
+     "take": 0.3,
+     "star": "open",
+     "mood": "worried"
+    },
+    {
+     "when": "It#2",
+     "show": "x2",
+     "kind": "text",
+     "text": "It was *denatured*",
+     "at": [
+      1310,
+      640
+     ],
+     "text_size": 88,
+     "enter": "fade"
+    },
+    {
+     "when": "denatured",
+     "star": "thumbs",
+     "mood": "proud",
+     "sound": "ding"
+    }
+   ]
+  }
+ ]
+}

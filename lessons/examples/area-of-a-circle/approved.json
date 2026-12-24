@@ -1,0 +1,23 @@
+{
+ "approved_script": "7cbf7366c6fbdb99",
+ "teacher_said": "Example lesson that comes with the kit",
+ "when": "2026-12-24 14:42",
+ "script": [
+  "Why is the area of a circle πr²?",
+  "Why is the area of a circle pi r squared?",
+  "Why is the area of a circle *πr²*?",
+  "Cut it into slices, like a pizza.",
+  "Now line them up. One up, one down.",
+  "Thinner slices, and it gets closer and closer to a rectangle.",
+  "Almost a *rectangle*",
+  "Its height is the radius. Its length is half the edge: pi r.",
+  "*r*",
+  "*πr*",
+  "So multiply. Pi r times r makes pi r squared.",
+  "πr × r",
+  "= *πr²*",
+  "So in the exam, never square the diameter. Square the radius.",
+  "Area = πd²",
+  "Area = *πr²*"
+ ]
+}

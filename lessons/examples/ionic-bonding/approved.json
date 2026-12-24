@@ -1,0 +1,28 @@
+{
+ "approved_script": "7a2b163a944ce9ef",
+ "teacher_said": "Example lesson that comes with the kit",
+ "when": "2026-12-24 14:42",
+ "script": [
+  "Why do sodium and chlorine stick together?",
+  "Why do sodium and chlorine stick together?",
+  "Why do sodium and chlorine *stick* together?",
+  "Na",
+  "Cl",
+  "Sodium has one electron in its outer shell. Chlorine has seven, so it needs one more.",
+  "Na",
+  "1 outer electron",
+  "Cl",
+  "Chlorine needs *one more*",
+  "So sodium gives its electron away. Transfer, not sharing.",
+  "*Transfer*, not sharing",
+  "Now sodium is positive, and chlorine is negative.",
+  "Na⁺",
+  "Cl⁻",
+  "Opposite charges attract. That pull is the ionic bond.",
+  "The pull is the *ionic bond*",
+  "ionic bond",
+  "So in the exam, never say they share electrons. They transfer them.",
+  "They share electrons",
+  "They *transfer* electrons"
+ ]
+}

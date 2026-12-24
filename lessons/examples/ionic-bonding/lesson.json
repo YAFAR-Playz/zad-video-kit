@@ -1,0 +1,345 @@
+{
+ "title": "Why do sodium and chlorine stick together?",
+ "subject": "Chemistry",
+ "star_starts": "centre",
+ "lead_in": 0.6,
+ "lines": [
+  {
+   "say": "Why do sodium and chlorine stick together?",
+   "do": [
+    {
+     "when": 0,
+     "star": "wide",
+     "mood": "curious",
+     "title": "Why do sodium and chlorine *stick* together?",
+     "until": "end+0.55"
+    },
+    {
+     "when": "sodium",
+     "show": "n0",
+     "shape": "circle",
+     "color": "purple",
+     "size": 170,
+     "at": [
+      330,
+      430
+     ],
+     "text": "Na"
+    },
+    {
+     "when": "chlorine",
+     "show": "c0",
+     "shape": "circle",
+     "color": "teal",
+     "size": 200,
+     "at": [
+      1590,
+      430
+     ],
+     "text": "Cl"
+    },
+    {
+     "when": "stick",
+     "move": "n0",
+     "rot": -12,
+     "take": 0.3,
+     "star": "finger"
+    },
+    {
+     "when": "stick",
+     "move": "c0",
+     "rot": 12,
+     "take": 0.3
+    }
+   ],
+   "pause": 0.6
+  },
+  {
+   "say": "Sodium has one electron in its outer shell. Chlorine has seven, so it needs one more.",
+   "do": [
+    {
+     "when": -0.25,
+     "through": "star",
+     "into": "na",
+     "place": "left"
+    },
+    {
+     "when": -0.25,
+     "show": "na",
+     "enter": "cut",
+     "shape": "circle",
+     "color": "purple",
+     "size": 210,
+     "at": [
+      1010,
+      600
+     ],
+     "text": "Na"
+    },
+    {
+     "when": "Sodium",
+     "star": "point",
+     "mood": "happy"
+    },
+    {
+     "when": "one#1",
+     "show": "shell1",
+     "kind": "orbit",
+     "around": "na",
+     "size": 340,
+     "dots": 0,
+     "enter": "draw",
+     "take": 0.4
+    },
+    {
+     "when": "electron",
+     "show": "e1",
+     "shape": "circle",
+     "color": "yellow",
+     "size": 56,
+     "at": [
+      1180,
+      600
+     ]
+    },
+    {
+     "when": "outer",
+     "show": "l1",
+     "kind": "label",
+     "text": "1 outer electron",
+     "to": "e1",
+     "at": [
+      1130,
+      330
+     ],
+     "align": "left"
+    },
+    {
+     "when": "Chlorine",
+     "hide": "l1"
+    },
+    {
+     "when": "Chlorine",
+     "show": "cl",
+     "shape": "circle",
+     "color": "teal",
+     "size": 250,
+     "at": [
+      1540,
+      600
+     ],
+     "text": "Cl"
+    },
+    {
+     "when": "has#2",
+     "show": "shell2",
+     "kind": "orbit",
+     "around": "cl",
+     "size": 400,
+     "slots": 8,
+     "dots": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+     ],
+     "enter": "draw",
+     "take": 0.4
+    },
+    {
+     "when": "so",
+     "show": "gap",
+     "kind": "path",
+     "circle": [
+      1340,
+      600,
+      34
+     ],
+     "width": 5,
+     "color": "orange",
+     "enter": "draw",
+     "take": 0.35
+    },
+    {
+     "when": "needs",
+     "star": "finger",
+     "title": "Chlorine needs *one more*",
+     "until": "end+0.9"
+    }
+   ]
+  },
+  {
+   "say": "So sodium gives its electron away. Transfer, not sharing.",
+   "do": [
+    {
+     "when": "gives",
+     "move": "e1",
+     "at": [
+      1340,
+      600
+     ],
+     "arc": 150,
+     "take": 0.75,
+     "star": "point",
+     "mood": "excited"
+    },
+    {
+     "when": "gives+0.75",
+     "move": "cl",
+     "squash": -0.06,
+     "take": 0.12,
+     "sound": "thunk"
+    },
+    {
+     "when": "gives+0.9",
+     "move": "cl",
+     "squash": 0,
+     "take": 0.3
+    },
+    {
+     "when": "away",
+     "hide": [
+      "shell1",
+      "gap"
+     ],
+     "exit": "fade"
+    },
+    {
+     "when": "Transfer",
+     "title": "*Transfer*, not sharing",
+     "star": "finger",
+     "mood": "serious"
+    }
+   ]
+  },
+  {
+   "say": "Now sodium is positive, and chlorine is negative.",
+   "do": [
+    {
+     "when": "positive",
+     "move": "na",
+     "text": "Na⁺",
+     "color": "red",
+     "size": 210,
+     "take": 0.4,
+     "sound": "ding",
+     "star": "point"
+    },
+    {
+     "when": "negative",
+     "move": "cl",
+     "text": "Cl⁻",
+     "color": "blue",
+     "size": 290,
+     "take": 0.4,
+     "sound": "ding"
+    },
+    {
+     "when": "negative",
+     "star": "show",
+     "mood": "happy"
+    }
+   ],
+   "pause": 0.5
+  },
+  {
+   "say": "Opposite charges attract. That pull is the ionic bond.",
+   "do": [
+    {
+     "when": "attract",
+     "move": [
+      "na"
+     ],
+     "at": [
+      1190,
+      600
+     ],
+     "ease": "fall",
+     "take": 0.45,
+     "star": "cheer",
+     "mood": "excited",
+     "jump": true
+    },
+    {
+     "when": "pull",
+     "title": "The pull is the *ionic bond*",
+     "star": "point",
+     "until": "end+0.45"
+    },
+    {
+     "when": "ionic",
+     "show": "l2",
+     "kind": "label",
+     "text": "ionic bond",
+     "to": [
+      1320,
+      600
+     ],
+     "at": [
+      1150,
+      330
+     ],
+     "align": "right"
+    }
+   ],
+   "pause": 0.75
+  },
+  {
+   "say": "So in the exam, never say they share electrons. They transfer them.",
+   "do": [
+    {
+     "when": -0.2,
+     "through": "star",
+     "place": "left"
+    },
+    {
+     "when": "exam",
+     "star": "finger",
+     "mood": "serious"
+    },
+    {
+     "when": "never",
+     "show": "x1",
+     "kind": "text",
+     "text": "They share electrons",
+     "text_size": 82,
+     "at": [
+      1310,
+      480
+     ],
+     "enter": "fade"
+    },
+    {
+     "when": "electrons",
+     "move": "x1",
+     "strike": 1,
+     "take": 0.3,
+     "star": "open",
+     "mood": "worried"
+    },
+    {
+     "when": "They#2",
+     "show": "x2",
+     "kind": "text",
+     "text": "They *transfer* electrons",
+     "text_size": 82,
+     "at": [
+      1310,
+      640
+     ],
+     "enter": "fade"
+    },
+    {
+     "when": "transfer",
+     "star": "thumbs",
+     "mood": "proud",
+     "sound": "ding"
+    }
+   ]
+  }
+ ],
+ "course": "Cambridge IGCSE 0620 and O Level 5070, topic 2.4"
+}

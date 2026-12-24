@@ -21,12 +21,14 @@ def update(root, data):
     if n is None: print(f'Already the newest version ({mine(root)}).'); return
     tmp = os.path.join(data, 'update'); shutil.rmtree(tmp, ignore_errors=True); new, old = os.path.join(tmp, 'new'), os.path.join(tmp, 'old'); os.makedirs(new); os.makedirs(old); z = os.path.join(tmp, 'kit.tar.gz')
     if not get(os.environ.get('ZAD_KIT_URL') or f'https://github.com/{REPO}/archive/refs/heads/main.tar.gz', z, 300): sys.exit('The download did not finish. Nothing was changed.')
-    with tarfile.open(z) as t:
-        for m in t.getmembers():
-            q = m.name.split('/')[1:]                                       # GitHub puts everything in one top folder
-            if not m.isfile() or not q or '..' in q or any('\\' in x or ':' in x for x in q): continue      # plain files only, inside the kit only
-            o = os.path.join(new, *q); os.makedirs(os.path.dirname(o), exist_ok=True)
-            with t.extractfile(m) as a, open(o, 'wb') as b: shutil.copyfileobj(a, b)
+    try:
+        with tarfile.open(z) as t:
+            for m in t.getmembers():
+                q = m.name.split('/')[1:]                                       # GitHub puts everything in one top folder
+                if not m.isfile() or not q or '..' in q or any('\\' in x or ':' in x for x in q): continue      # plain files only, inside the kit only
+                o = os.path.join(new, *q); os.makedirs(os.path.dirname(o), exist_ok=True)
+                with t.extractfile(m) as a, open(o, 'wb') as b: shutil.copyfileobj(a, b)
+    except (tarfile.TarError, EOFError, OSError): sys.exit('The download was cut short. Nothing was changed. Try again in a few minutes.')
     miss = [p for p in OWN if not os.path.exists(os.path.join(new, *p.split('/')))]
     if miss or parse(os.path.join(new, 'VERSION'))[0] != n[0]: sys.exit('The download was not complete. Nothing was changed. Try again in a few minutes.')
     done = []

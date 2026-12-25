@@ -44,4 +44,4 @@ def update(root, data):
                 elif os.path.exists(b): os.remove(b)
                 shutil.move(k, b)
         sys.exit(f'The update could not finish, so the old version was put back. ({e})')
-    shutil.rmtree(tmp, ignore_errors=True); print(f'Updated to version {n[0]}. {n[1]}\nLessons and videos were not touched. Now run ready, and setup if it says not installed.')
+    shutil.rmtree(tmp, ignore_errors=True); print(f'Updated to version {n[0]}. {n[1]}\nLessons and videos were not touched. Now run ready, and setup if it says not installed. That also makes /zad-video work in every session.')

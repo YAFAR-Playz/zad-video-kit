@@ -5,7 +5,7 @@ Makes narrated explainer videos for Zad's lessons, presented by the green star. 
 ## Install
 
 1. Install the Claude app from [claude.com/download](https://claude.com/download) and sign in. You need a paid plan.
-2. Open the **Code** tab, start a new session and choose any folder.
+2. Open the **Code** tab and start a new session. Any folder is fine.
 3. Paste this and send it:
 
 ```
@@ -14,7 +14,7 @@ Install the Zad video kit from https://github.com/YAFAR-Playz/zad-video-kit by f
 
 ## Make a video
 
-In the Code tab, start a new session and choose the folder **Zad Video Kit** in your home folder (on a Mac, press Cmd + Shift + H to jump there). Type `/zad-video` and attach your material. You check the script first. No sound and no video is made until you say yes.
+In **any** session in the Code tab, type `/zad-video` and attach your material. You do not need to open a special folder. You check the script first. No sound and no video is made until you say yes. Finished videos are in the folder **Zad Video Kit**, inside **videos**. It is in your home folder (on a Mac, press Cmd + Shift + H to jump there).
 
 ## Get the newest version
 
@@ -42,6 +42,8 @@ The person is a teacher with no technical knowledge. Use plain words, and do eac
    $k = "$HOME\Zad Video Kit"; New-Item -ItemType Directory -Force $k | Out-Null; curl.exe -fsSL -o "$env:TEMP\zadkit.tar.gz" https://github.com/YAFAR-Playz/zad-video-kit/archive/refs/heads/main.tar.gz; tar.exe -xzf "$env:TEMP\zadkit.tar.gz" --strip-components=1 -C $k
    ```
 
-4. From inside the folder, run `python3 .claude/skills/zad-video/engine/kit.py ready` (`py -3` instead of `python3` on Windows). If it says "not installed", tell them it needs a few free tools, about 300 MB, and ask if that is OK. On yes, run the same command with `setup` instead of `ready`. It can take several minutes. It needs Python 3.10 to 3.13. If there is none, ask them to install Python 3.13 from python.org (on Windows, tick "Add Python to PATH").
+4. From inside the folder, run `python3 .claude/skills/zad-video/engine/kit.py install` (`py -3` instead of `python3` on Windows). This adds a small link in Claude's personal skills folder, so `/zad-video` works in every session. The kit, the lessons and the videos stay in `Zad Video Kit`. If it says there is already a different zad-video skill, tell the person and ask before touching it. Then run the same command with `ready`. If it says "not installed", tell them it needs a few free tools, about 300 MB, and ask if that is OK. On yes, run the same command with `setup` instead of `ready`. It can take several minutes. It needs Python 3.10 to 3.13. If there is none, ask them to install Python 3.13 from python.org (on Windows, tick "Add Python to PATH").
 5. Look for the ElevenLabs tools (names ending in `creative_generate_speech`). If they are there, say it is already connected. If not, tell them: open Settings in the Claude app, then Connectors, choose ElevenLabs, press Connect and sign in or make a free account. If it is not listed, whoever manages their Claude team has to allow it. Never ask for a password, key or code.
-6. Finish by telling them: start a new session in the Code tab, choose the folder **Zad Video Kit** in the home folder, and type `/zad-video`. On a Mac, Cmd + Shift + H in the folder window jumps to the home folder. If it asks whether they trust the folder, they can say yes. Offer to open that folder for them now.
+6. Finish by telling them: from now on, type `/zad-video` in any session in the Code tab, whichever folder is open, and attach the material. If it does not appear, start a new session. Finished videos are in **Zad Video Kit**, inside **videos**. Offer to open that folder for them now.
+
+To remove the link: the same command with `uninstall`. Lessons and videos stay.

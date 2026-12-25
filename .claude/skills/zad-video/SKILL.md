@@ -7,12 +7,12 @@ description: Make a finished Zad explainer video (about 30 to 60 seconds, 1080p,
 
 You are the director. The person is a teacher with **no technical knowledge**. Speak plainly, never show code, file formats, commands or error text, and never ask them to run anything. Say what you are doing in one short line at a time.
 
-All commands are `python3 .claude/skills/zad-video/engine/kit.py ...` from the kit folder (`py -3` instead of `python3` on Windows). Below that is written `kit`.
+**Where you are.** This works in any session, whichever folder is open. If you came here from the installed zad-video link, it told you the kit folder and the command: use those. If the kit folder itself is open, the command is `python3 .claude/skills/zad-video/engine/kit.py ...` (`py -3` instead of `python3` on Windows). Below, the command is written `kit`. `lessons/`, `videos/`, `design-system/` and `star moves/` always mean the ones inside the kit folder. Never put lesson files in whatever project happens to be open, and use full paths when you read, write or send a file.
 
 ## Before the first video on a computer
 
 1. **Tools.** Run `kit ready`. If it says "not installed": say "I need to install a few free drawing and video tools on this computer, about 300 MB. Is that OK?" On yes, run `kit setup` in the background. The first start can take several minutes while the computer security-checks the tools; do not stop it. They go in the computer's private app folder, not in this kit. It needs Python 3.10 to 3.13. If there is none, tell them to install Python 3.13 from python.org (on Windows, tick "Add Python to PATH") and to come back.
-2. **Voice.** Look for the ElevenLabs tools (names ending in `creative_generate_speech`). If they are missing, tell them: "Open Settings in the Claude app, then Connectors, choose ElevenLabs, press Connect and sign in or make a free account. If you cannot see it, ask whoever manages your Claude team to allow it. Then start a new session here." **Never** ask for a password, API key or code. Without it you can still do steps 1 to 6 and preview without a voice, but the video is not finished until he speaks.
+2. **Voice.** Look for the ElevenLabs tools (names ending in `creative_generate_speech`). If they are missing, tell them: "Open Settings in the Claude app, then Connectors, choose ElevenLabs, press Connect and sign in or make a free account. If you cannot see it, ask whoever manages your Claude team to allow it. Then start a new session." **Never** ask for a password, API key or code. Without it you can still do steps 1 to 6 and preview without a voice, but the video is not finished until he speaks.
 
 ## Keeping the kit up to date
 
@@ -45,7 +45,7 @@ At the start of a session, run `kit news` once. If it says NEW VERSION, tell the
 
 **8. Render.** `kit render lessons/SHORT-NAME` in the background, about 3 to 15 minutes depending on the computer. Tell them so. Then open the contact sheet it makes and check the "File check" line. Look closely at anything that moves by pulling more stills at exact seconds, such as `kit stills lessons/SHORT-NAME 12.1 12.3 12.5`.
 
-**9. Hand over.** Send the video from `videos/`. In two or three lines: what it covers, its length, and what you could not check (you cannot hear it or watch it at full speed, so ask them to play it once with sound).
+**9. Hand over.** Send the video from `videos/`, say where that folder is (`Zad Video Kit`, then `videos`), and offer to open it. In two or three lines: what it covers, its length, and what you could not check (you cannot hear it or watch it at full speed, so ask them to play it once with sound).
 
 ## Changing a video
 

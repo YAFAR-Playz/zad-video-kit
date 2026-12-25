@@ -1,6 +1,8 @@
 """Zad video kit.
   python kit.py ready                       say whether the tools are installed on this computer
   python kit.py setup                       install the tools (once per computer, about 300 MB, outside this folder)
+  python kit.py install                     make /zad-video work in every Claude Code session, not only in this folder
+  python kit.py uninstall                   undo that; lessons and videos stay
   python kit.py news                        say whether there is a newer version of the kit
   python kit.py update                      get it; lessons and videos are never touched
   python kit.py check  lessons/NAME         find mistakes in lesson.json before anything is rendered
@@ -16,7 +18,7 @@
   python kit.py render lessons/NAME         the finished 1080p video, into videos/
   python kit.py review videos/FILE.mp4      check the finished file and make a contact sheet
 """
-import os, sys, subprocess, time
+import os, re, sys, subprocess, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, *['..'] * 4)); 
 # The tools live outside the kit folder on purpose: iCloud and OneDrive move Desktop and Documents files to the cloud, which makes every start crawl.
 DATA = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'ZadVideoKit') if os.name == 'nt' else os.path.expanduser('~/Library/Application Support/ZadVideoKit') if sys.platform == 'darwin' else os.path.expanduser('~/.local/share/ZadVideoKit')
@@ -40,10 +42,20 @@ def setup():
     print('First start: the computer security-checks the new tools. This can take a few minutes, only once.', flush=True)
     subprocess.run([PY, '-c', 'import sys, subprocess; sys.path.insert(0, sys.argv[1]); import stage, sound, models, imageio_ffmpeg as f; subprocess.run([f.get_ffmpeg_exe(), "-version"], stdout=subprocess.DEVNULL, check=True); print("Ready.")', HERE], check=True)
     open(DONE, 'w', encoding='utf-8').write('\n'.join(NEED))
+def link(force=False):
+    """keep /zad-video working in every session; the maintainer's copy only when asked"""
+    if not force and os.path.exists(os.path.join(ROOT, '.git')): return
+    sys.path.insert(0, HERE); import everywhere
+    try: m = everywhere.install(ROOT, force)
+    except OSError as e: m = f'Could not install for every session ({e}). It still works when the kit folder is open.'
+    if m: print(m)
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)
-    if sys.argv[1] == 'setup': setup(); sys.exit()
-    if sys.argv[1] == 'ready': print('ready' if is_ready() else 'not installed'); sys.exit()
+    if len(sys.argv) > 2 and sys.argv[1] != 'film' and re.match(r'(lessons|videos)[/\\\\]', sys.argv[2]): sys.argv[2] = os.path.join(ROOT, *re.split(r'[/\\\\]+', sys.argv[2]))      # always the kit's own, whichever folder the session is in
+    if sys.argv[1] == 'install': link(True); sys.exit()
+    if sys.argv[1] == 'uninstall': sys.path.insert(0, HERE); import everywhere; print(everywhere.remove()); sys.exit()
+    if sys.argv[1] == 'setup': setup(); link(); sys.exit()
+    if sys.argv[1] == 'ready': link(); print('ready' if is_ready() else 'not installed'); sys.exit()
     if sys.argv[1] in ('news', 'update'):
         sys.path.insert(0, HERE); import update
         if sys.argv[1] == 'update': update.update(ROOT, DATA); sys.exit()

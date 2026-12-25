@@ -4,7 +4,7 @@ You do not need this if `/zad-video` works. Use it when the slash command does n
 
 ---
 
-Use the zad-video skill in this folder to make one Zad explainer video from the material I attached.
+Use the zad-video skill to make one Zad explainer video from the material I attached.
 
 - Subject and course: [for example Biology, Cambridge IGCSE 0610]
 - Concept: [for example why heat stops an enzyme. Leave empty and suggest up to six from my material]

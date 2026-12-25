@@ -186,6 +186,9 @@ class Film:
                 for j in [j for j in live if j not in a.get('keep', []) and live[j].t0 < t - .001]: live[j].t1 = t; live[j].exit = 'cut'; live.pop(j)
                 if 'world' in a: f.world[-1] = (t - .02, .001, WORLDS[a['world']])
                 f.titles = [(b if b['t1'] < t - .3 or b['t0'] > t else {**b, 't1': t - .42}) for b in f.titles]
+            if a.get('place') and 'through' not in a:                            # he hops to the other side
+                if a['place'] in SPOT: f.place.append((t, a['place']))
+                else: f.err.append(f'Line {k + 1}: there is no place "{a["place"]}". Use left, right, centre or off')
             if 'star' in a or 'mood' in a or 'look' in a: g.append((t, a.get('star'), a.get('mood'), a.get('look'), k))
             if a.get('jump'): jumps.append((t + .2, 34)); f.sound.append((t + .2, 'hop', 400))
         for o in f.things:

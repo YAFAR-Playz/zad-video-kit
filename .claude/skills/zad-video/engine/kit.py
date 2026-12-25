@@ -9,6 +9,10 @@
   python kit.py approve lessons/NAME "..."  save the teacher's yes, in their own words, for this exact script
   python kit.py approved lessons/NAME       say whether this exact script is approved
   python kit.py voice lessons/NAME URL      save an ElevenLabs recording as voice.mp3
+  python kit.py moves  lessons/NAME         which moves he makes, and on which words
+  python kit.py moves  lessons/NAME new     choose different ones
+  python kit.py film   NAME "what he does"  the request for Gemini, for a move the kit does not have
+  python kit.py addmove NAME clip.mp4 "what he does" "words it suits"    clean the downloaded clip and add it
   python kit.py render lessons/NAME         the finished 1080p video, into videos/
   python kit.py review videos/FILE.mp4      check the finished file and make a contact sheet
 """
@@ -50,7 +54,7 @@ if __name__ == '__main__':
         sys.exit(subprocess.run([PY, os.path.abspath(__file__), *sys.argv[1:]], env={**os.environ, 'ZAD_KIT_INSIDE': '1'}).returncode)
     sys.path.insert(0, HERE)
 import json, re, numpy as np, cv2
-import stage, sound, voice, files
+import stage, sound, voice, files, clipstar, moves
 def lesson(p): p = p if p.endswith('.json') else os.path.join(p, 'lesson.json'); return p if os.path.exists(p) else sys.exit(f'Cannot find {p}')
 def check(f, quiet=False):
     E, Wn = list(f.err), list(f.warn); W, H = stage.W, stage.H
@@ -86,7 +90,7 @@ def check(f, quiet=False):
         c, z = f.camera(t); wide = abs(z - 1) < .02
         if any(abs(t - T[0]) < .7 for T in f.through) or any(a <= t <= a + d + .05 for a, d, _ in f.cam): continue
         Q = lambda b: tuple((np.array([(b[0], b[1]), (b[2], b[3])]) - c).dot(z).__add__([960, 540]).ravel())
-        L = [(o, box(o, t)) for o in f.things if o.t0 + .6 < t < o.t1 - .05 and not any(k[0] <= t <= k[0] + k[1] + .05 for k in o.keys)]; L = [(o, Q(b)) for o, b in L if b]; pl = f._place(t); star = {'left': (190, 340, 715, 1000), 'right': (1205, 340, 1730, 1000), 'centre': (640, 150, 1280, 870)}.get(pl); tb = [b for b in f.titles if b['t0'] < t < b['t1']]
+        L = [(o, box(o, t)) for o in f.things if o.t0 + .6 < t < o.t1 - .05 and not any(k[0] <= t <= k[0] + k[1] + .05 for k in o.keys)]; L = [(o, Q(b)) for o, b in L if b]; pl = f._place(t); star = f.reach(t); tb = [b for b in f.titles if b['t0'] < t < b['t1']]
         for o, b in L:
             if wide and (b[0] < 20 or b[1] < 10 or b[2] > W - 20 or b[3] > H - 10): say(Wn, f'At {t:.1f} s "{o.id}" goes off the edge of the screen', ('edge', o.id))
             if wide and star and b[0] < star[2] and b[2] > star[0] and b[1] < star[3] and b[3] > star[1] and o.kind != 'particles': say(Wn, f'At {t:.1f} s "{o.id}" is on top of the star', ('star', o.id))
@@ -194,6 +198,12 @@ if __name__ == '__main__':
     elif c in ('preview', 'render'): render(lesson(a[0]), c == 'preview')
     elif c == 'review': review(a[0])
     elif c == 'voice': getvoice(os.path.dirname(os.path.abspath(lesson(a[0]))), a[1])
+    elif c == 'moves':
+        p = lesson(a[0]); d = os.path.dirname(os.path.abspath(p))
+        if a[1:] == ['new']: moves.again(d)
+        f = stage.Film(p); W = lambda t: ' '.join(w for w, x, y in f.W if t - .35 < y and x < t + .9) or '(silent)'; [print(f'  {h:5.1f} s  {n:14} {moves.every()[n]["does"]}, on "{W(h)}"') for q, h, n, k in getattr(f, 'story', [])]; print(f'{len({n for *_, n, k in f.story})} different moves' if getattr(f, 'story', None) else 'This lesson has its moves written out by hand.')
+    elif c == 'film': import newmove; newmove.request(a[0], ' '.join(a[1:]))
+    elif c == 'addmove': import newmove; newmove.add(a[0], a[1], a[2] if len(a) > 2 else '', a[3] if len(a) > 3 else '', a[4:])
     elif c == 'approve': approve(os.path.dirname(os.path.abspath(lesson(a[0]))), ' '.join(a[1:]))
     elif c == 'approved': need_approval(os.path.dirname(os.path.abspath(lesson(a[0])))); print('Approved.')
     elif c == 'align': align(lesson(a[0]))

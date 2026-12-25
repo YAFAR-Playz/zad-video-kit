@@ -6,6 +6,9 @@
 *.mp3
 *.wav
 *.mp4
+!/.claude/skills/zad-video/engine/assets/moves/*.mp4
+/star moves/
+star-moves*.json
 words.txt
 *-sheet.png
 stills-*.png

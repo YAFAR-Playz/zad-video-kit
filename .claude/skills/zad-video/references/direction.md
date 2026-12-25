@@ -19,10 +19,11 @@ The Zad ending is added automatically.
 - **No decoration.** If a thing does not teach, remove it.
 
 ## The star
-- He is the teacher's helper, not a sticker. He faces the viewer, stays on his spot, points, reacts and looks back at the viewer.
+- He is a presenter, not a sticker. He faces the viewer, points, leans in to look, thinks, reacts, strolls in with his hands behind his back, and takes out his eyeglass for a detail.
 - Give him 1 or 2 gestures per line, on a meaningful word. Match the mood to the story: curious for the question, worried when it goes wrong, excited when it works, proud at the end.
-- He never slides sideways. He only changes place inside a `through`.
-- Star on the left: things live between x 840 and 1800 (his open hand reaches x 820), y 230 to 960. Star in the centre: keep the middle clear. Star off: the whole screen is free, for at most one scene.
+- **Every lesson gets its own acting.** Run `kit moves lessons/NAME` and read it like a director: does each move suit the words? Is there a moment that belongs only to this topic? If the lesson is about cold he can shiver, for a tiny detail use the eyeglass, for a list let him count. Change what does not fit by naming a better move, or film a special one ([star-moves.md](star-moves.md)).
+- He never slides. He changes place inside a `through`, or he hops.
+- Star on the left: things live between x 840 and 1800 (his hand reaches x 845), y 230 to 960. Star in the centre: keep the middle clear. Star off: the whole screen is free, for at most one scene.
 
 ## The words he says
 - Short spoken sentences, about 6 to 14 words. Contractions are fine. Read it aloud.
@@ -58,6 +59,7 @@ Keep one colour for one thing all through a film. Useful habits: oxygen red, hyd
 - Is there one clear place to look?
 - Does each colour mean one thing?
 - Is it boring? Change the size, get closer, or add the failed case.
+- Does each of his moves suit the words, and is he clear of every object?
 
 ## Things already tried and rejected
-Any other voice; A star that slides or looks sideways; arms growing out of his points; flat headphones facing the camera; a different green; a box that turns into the logo; a drawing that just sits there while he talks; paragraphs on screen.
+Any other voice; A star that slides, stares sideways or stands in one fixed pose; the same moves in every lesson; arms growing out of his points; flat headphones facing the camera; a different green; a box that turns into the logo; a drawing that just sits there while he talks; paragraphs on screen.

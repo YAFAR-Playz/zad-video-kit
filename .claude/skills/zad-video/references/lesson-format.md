@@ -10,17 +10,61 @@ Line options: `pause` (silence after it, default 0.35), `wait` (extra silence be
 Every action has `when`: a **word in that line** (`"electron"`, second time `"electron#2"`, shifted `"electron+0.3"`), `"start"`, `"end"`, or seconds from the line's first word (`0`, `-0.25`). Prefer words. **Capitals do not matter**, so `"water"` also matches "Water": if a word is spoken twice in a line, always write `#1` or `#2`. Several things can be in one action if they happen together.
 
 ## The star
-`{"when": "...", "star": GESTURE, "mood": MOOD, "look": LOOK, "jump": true}`
+`{"when": "...", "star": GESTURE, "mood": MOOD}` says what he should express. **The kit picks the filmed move** from the words being spoken there, and avoids moves already used in this lesson or in the last six.
 - Gestures: rest, open, wide, point, point_up, point_down, show, finger, thumbs, cheer, shock, wave
-- Moods: happy, excited, curious, serious, worried, sad, surprised, proud
-- Look (optional): viewer, content, up, down. After pointing he looks back by himself.
+- Moods: happy, excited, curious, serious, worried, sad, surprised, proud. A mood rules out moves that do not suit it.
+- A line without a gesture is fine: its words decide.
+- `"place": "left"` or `"right"` together with a gesture makes him hop to the other side without clearing the screen. Move the objects away first.
+- `"jump": true` adds a small happy jump.
+- Leave at least 0.8 seconds between gestures; the eyeglass needs 2.6. `aha` rubs his chin first, so it needs 2.5 seconds of room before its word. A stroll only happens in the centre, at the very start.
+
+`kit moves lessons/NAME` lists what he does and on which words. `kit moves lessons/NAME new` picks different moves. To choose one yourself, write its name instead of a gesture: `{"when": "tiny", "star": "monocle"}`. What was picked is kept in `star-moves.json` in the lesson folder; do not edit it.
+
+| move | what he does | answers |
+| --- | --- | --- |
+| `points` | points at it | point, show |
+| `presents` | shows it with an open hand | show, point, open |
+| `leans-in` | bends down to look closely | point, show |
+| `monocle` | takes out his eyeglass to inspect it | point, show, open |
+| `monocle-tap` | inspects it, then explains with the eyeglass in his hand | point, show, open |
+| `points-up` | points up | point_up |
+| `points-down` | points down | point_down |
+| `raises-finger` | raises one finger | finger, point_up |
+| `counts` | counts one, two on his fingers | finger |
+| `aha` | has the idea, finger up | finger, point_up, cheer |
+| `thinks` | rubs his chin, then gets it | wide, open, rest |
+| `ponders` | thinks with a hand on his chin | wide, open, rest |
+| `shrugs` | shrugs, who knows | wide, open, shock |
+| `opens-arms` | opens his arms to the viewer | wide, open |
+| `explains` | explains with his hands | open, rest |
+| `explains-low` | explains, then opens his hands | open, rest |
+| `talks-through` | talks it through with both hands | open, rest |
+| `shapes-it` | shapes the idea with his hands | open, rest, show |
+| `listens` | stands easy, arms down | rest |
+| `hands-behind` | explains with his hands behind his back | rest, finger, open |
+| `stands-proud` | hands on hips, proud | rest, thumbs, cheer |
+| `gasps` | gasps, hands to his cheeks | shock |
+| `worries` | folds his arms, worried | shock, open, rest |
+| `shivers` | hugs himself, shivering | shock, open, rest, show |
+| `feels-hot` | fans himself in the heat | shock, open, rest, show |
+| `fist-pump` | pumps his fist, yes | cheer, thumbs |
+| `thumbs-up` | thumbs up, pointing at the viewer | thumbs, cheer |
+| `winks` | thumbs up with a wink | thumbs, cheer |
+| `waves` | waves hello | wave |
+| `says-goodbye` | waves goodbye | wave |
+| `strolls-in` | strolls in with his hands behind his back | wide, open, rest |
+| `strolls-back` | strolls back in from the other side | wide, open, rest |
+| `paces` | paces up and down, hands behind his back | wide, rest |
+| `walks-talking` | walks across while explaining, one hand behind his back | wide, rest, open |
+
+Moves the team filmed itself are used the same way, by name. See star-moves.md.
 
 ## Titles
 `{"when": "...", "title": "Only *one shape* fits", "until": "end+0.6"}` Words appear as they are spoken, so **start a title on or before its first spoken word**. Orange between stars. One at a time; a new title replaces the old one. `"stay": true` keeps it until the next.
 
 ## Moving to a new place
 `{"when": -0.25, "through": "star", "into": "na", "place": "left", "world": "hot", "keep": ["graph"]}`
-The camera dives into the star's green (or into an object: `"through": "cell"`) and comes out of `into` (an object shown at the same `when`, with `"enter": "cut"`) or the star. Everything on screen is cleared except `keep`. `place`: left, right, centre, off. This is the **only** way the star changes place.
+The camera dives into the star's green (or into an object: `"through": "cell"`) and comes out of `into` (an object shown at the same `when`, with `"enter": "cut"`) or the star. Everything on screen is cleared except `keep`. `place`: left, right, centre, off. He can also hop, see The star.
 
 ## World and camera
 `{"when": "...", "world": "hot"}`: calm, hot, cold, sunny, violet, pink, sand.
